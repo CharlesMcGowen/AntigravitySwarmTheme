@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <title>swarm - plasma globe cuttlefish</title>
+  <defs>
+    <style>
+      @keyframes streamFlow {
+        0% { stroke-dashoffset: 240; opacity: 0.45; }
+        50% { opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0.45; }
+      }
+      @keyframes streamFlash {
+        0%, 100% { opacity: 0.25; }
+        35% { opacity: 0.95; }
+        50% { opacity: 0.4; }
+        75% { opacity: 1; }
+      }
+      @keyframes swim1 {
+        0%, 100% { transform: translate(0px, 0px) rotate(-14deg); }
+        50% { transform: translate(14px, -16px) rotate(-4deg); }
+      }
+      @keyframes swim2 {
+        0%, 100% { transform: translate(0px, 0px) rotate(18deg); }
+        50% { transform: translate(-16px, -12px) rotate(8deg); }
+      }
+      @keyframes swim3 {
+        0%, 100% { transform: translate(0px, 0px) rotate(6deg); }
+        50% { transform: translate(10px, 14px) rotate(-8deg); }
+      }
+      @keyframes corePulse {
+        0%, 100% { transform: scale(0.92); opacity: 0.8; }
+        50% { transform: scale(1.08); opacity: 1; }
+      }
+      .arc {
+        stroke-dasharray: 48 18;
+        animation: streamFlow 2.2s linear infinite;
+      }
+      .arc2 {
+        stroke-dasharray: 34 22;
+        animation: streamFlow 1.7s linear infinite reverse;
+      }
+      .flash1 { animation: streamFlash 1.8s ease-in-out infinite; }
+      .flash2 { animation: streamFlash 2.3s ease-in-out infinite 0.6s; }
+      .flash3 { animation: streamFlash 1.5s ease-in-out infinite 1.1s; }
+      .cuttle1 { transform-box: fill-box; transform-origin: center; animation: swim1 3.4s ease-in-out infinite; }
+      .cuttle2 { transform-box: fill-box; transform-origin: center; animation: swim2 3.8s ease-in-out infinite; }
+      .cuttle3 { transform-box: fill-box; transform-origin: center; animation: swim3 3.1s ease-in-out infinite; }
+      .core-orb { transform-box: fill-box; transform-origin: center; animation: corePulse 2s ease-in-out infinite; }
+    </style>
+
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0a1f3d"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </radialGradient>
+
+    <radialGradient id="globeGlass" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#1966ff" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#071b3d" stop-opacity="0.55"/>
+      <stop offset="88%" stop-color="#0b3b75" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#38d9ff" stop-opacity="0.45"/>
+    </radialGradient>
+
+    <radialGradient id="centerPlasma" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0ffff"/>
+      <stop offset="35%" stop-color="#22d3ee"/>
+      <stop offset="70%" stop-color="#0284c7" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="globeClip">
+      <circle cx="300" cy="300" r="248"/>
+    </clipPath>
+
+    <filter id="blueGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Dark rounded badge -->
+  <rect x="20" y="20" width="560" height="560" rx="128" fill="url(#bgGrad)" stroke="#143a66" stroke-width="4"/>
+
+  <!-- Globe interior -->
+  <g clip-path="url(#globeClip)">
+    <circle cx="300" cy="300" r="248" fill="url(#globeGlass)"/>
+
+    <!-- Central plasma electrode / heart -->
+    <circle class="core-orb" cx="300" cy="410" r="68" fill="url(#centerPlasma)" filter="url(#blueGlow)"/>
+    <circle class="core-orb" cx="300" cy="410" r="18" fill="#e0ffff"/>
+
+    <!-- Swirling, branching flashing blue plasma streams -->
+    <g fill="none" stroke-linecap="round" filter="url(#blueGlow)">
+      <!-- Main central lightning stream -->
+      <path class="arc flash1" d="M 300 410 Q 260 330, 315 260 T 285 120 T 310 55" stroke="#38bdf8" stroke-width="8"/>
+      <path class="arc flash1" d="M 300 410 Q 260 330, 315 260 T 285 120 T 310 55" stroke="#e0ffff" stroke-width="2.5"/>
+
+      <!-- Left branching streams -->
+      <path class="arc2 flash2" d="M 295 405 Q 210 355, 165 265 T 95 160" stroke="#0ea5e9" stroke-width="7"/>
+      <path class="flash2" d="M 165 265 Q 115 260, 68 235" stroke="#7dd3fc" stroke-width="4"/>
+      <path class="arc flash3" d="M 290 410 Q 190 400, 118 355 T 62 310" stroke="#22d3ee" stroke-width="6"/>
+
+      <!-- Right branching streams -->
+      <path class="arc flash2" d="M 305 405 Q 390 350, 430 260 T 505 155" stroke="#0ea5e9" stroke-width="7"/>
+      <path class="flash3" d="M 430 260 Q 485 250, 535 225" stroke="#7dd3fc" stroke-width="4"/>
+      <path class="arc2 flash1" d="M 310 410 Q 410 405, 480 360 T 540 315" stroke="#22d3ee" stroke-width="6"/>
+
+      <!-- Upper swirling arcs -->
+      <path class="arc flash3" d="M 295 290 Q 215 190, 185 88" stroke="#60a5fa" stroke-width="5"/>
+      <path class="arc2 flash1" d="M 305 290 Q 385 190, 415 88" stroke="#60a5fa" stroke-width="5"/>
+    </g>
+
+    <!-- Cuttlefish Sprite 1 (Left, swimming up-right) -->
+    <g class="cuttle1" transform="translate(155, 225) scale(0.95)" filter="url(#blueGlow)">
+      <path d="M 0 -36 C 24 -24, 34 2, 26 26 C 20 40, 12 48, 0 52 C -12 48, -20 40, -26 26 C -34 2, -24 -24, 0 -36 Z" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="2.5"/>
+      <!-- Fin skirt -->
+      <path d="M -26 -8 C -42 -4, -40 16, -24 24 M 26 -8 C 42 -4, 40 16, 24 24" fill="none" stroke="#a5f3fc" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Chromatophore stripes -->
+      <path d="M -16 -14 Q 0 -6 16 -14 M -20 2 Q 0 11 20 2 M -16 18 Q 0 26 16 18" fill="none" stroke="#e0ffff" stroke-width="3" stroke-linecap="round"/>
+      <!-- Tentacles -->
+      <path d="M -10 50 Q -18 66 -28 74 M 0 52 Q 0 70 -4 78 M 10 50 Q 18 66 26 74" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+      <!-- Eyes -->
+      <circle cx="-11" cy="34" r="4.5" fill="#fef08a"/>
+      <circle cx="11" cy="34" r="4.5" fill="#fef08a"/>
+    </g>
+
+    <!-- Cuttlefish Sprite 2 (Right, swimming up-left) -->
+    <g class="cuttle2" transform="translate(435, 210) scale(0.88)" filter="url(#blueGlow)">
+      <path d="M 0 -36 C 24 -24, 34 2, 26 26 C 20 40, 12 48, 0 52 C -12 48, -20 40, -26 26 C -34 2, -24 -24, 0 -36 Z" fill="#0284c7" stroke="#67e8f9" stroke-width="2.5"/>
+      <path d="M -26 -8 C -42 -4, -40 16, -24 24 M 26 -8 C 42 -4, 40 16, 24 24" fill="none" stroke="#a5f3fc" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M -16 -14 Q 0 -6 16 -14 M -20 2 Q 0 11 20 2 M -16 18 Q 0 26 16 18" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+      <path d="M -10 50 Q -18 66 -28 74 M 0 52 Q 0 70 4 78 M 10 50 Q 18 66 26 74" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-11" cy="34" r="4.5" fill="#fef08a"/>
+      <circle cx="11" cy="34" r="4.5" fill="#fef08a"/>
+    </g>
+
+    <!-- Cuttlefish Sprite 3 (Top center, playing in upper stream) -->
+    <g class="cuttle3" transform="translate(300, 138) scale(0.76)" filter="url(#blueGlow)">
+      <path d="M 0 -36 C 24 -24, 34 2, 26 26 C 20 40, 12 48, 0 52 C -12 48, -20 40, -26 26 C -34 2, -24 -24, 0 -36 Z" fill="#2563eb" stroke="#93c5fd" stroke-width="2.5"/>
+      <path d="M -26 -8 C -42 -4, -40 16, -24 24 M 26 -8 C 42 -4, 40 16, 24 24" fill="none" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M -16 -14 Q 0 -6 16 -14 M -20 2 Q 0 11 20 2 M -16 18 Q 0 26 16 18" fill="none" stroke="#e0ffff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M -10 50 Q -18 66 -24 74 M 0 52 Q 0 70 0 78 M 10 50 Q 18 66 24 74" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-11" cy="34" r="4.5" fill="#fef08a"/>
+      <circle cx="11" cy="34" r="4.5" fill="#fef08a"/>
+    </g>
+  </g>
+
+  <!-- Outer plasma globe glass rim & specular highlight -->
+  <circle cx="300" cy="300" r="248" fill="none" stroke="#38bdf8" stroke-width="4" opacity="0.65"/>
+  <path d="M 128 168 A 210 210 0 0 1 255 82" fill="none" stroke="#e0ffff" stroke-width="7" stroke-linecap="round" opacity="0.35"/>
+</svg>

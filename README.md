@@ -13,6 +13,13 @@ An animated bioluminescent cyan-and-orange plasma cuttlefish featuring:
 
 ![Plasma Cuttlefish Preview](./themes/plasma-cuttlefish/logo.svg)
 
+### `plasma-globe-cuttlefish`
+A glowing **blue plasma globe** filled with swirling, flashing branching streams and a swarm of bioluminescent cuttlefish sprites playing inside:
+- [logo.svg](./themes/plasma-globe-cuttlefish/logo.svg) — Animated `/swarm` skill icon
+- [scene.html](./themes/plasma-globe-cuttlefish/scene.html) — Full interactive HTML5 Canvas animation of 7 cuttlefish sprites swimming through swirling blue plasma streams
+
+![Plasma Globe Cuttlefish Preview](./themes/plasma-globe-cuttlefish/logo.svg)
+
 ## Installation
 
 ### Windows (PowerShell)
