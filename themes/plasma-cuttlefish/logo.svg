@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <title>swarm</title>
+  <defs>
+    <style>
+      @keyframes coreStrobe {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+      @keyframes tipFlicker {
+        0%, 100% { opacity: 0.5; transform: scale(0.88); }
+        50% { opacity: 1; transform: scale(1.14); }
+      }
+      @keyframes chromaWave {
+        0%, 100% { opacity: 0.12; stroke-width: 7; }
+        40% { opacity: 0.92; stroke-width: 11; }
+        70% { opacity: 0.3; stroke-width: 8; }
+      }
+      @keyframes finRipple {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 0.95; }
+      }
+      @keyframes basePulse {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1; }
+      }
+      @keyframes eyePulse {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 1; }
+      }
+      .core { animation: coreStrobe 1.7s ease-in-out infinite; }
+      .c1 { animation-delay: 0s; }
+      .c2 { animation-delay: 0.3s; }
+      .c3 { animation-delay: 0.6s; }
+      .c4 { animation-delay: 0.9s; }
+      .c5 { animation-delay: 1.2s; }
+      .c6 { animation-delay: 1.45s; }
+      .tip { transform-box: fill-box; transform-origin: center; animation: tipFlicker 1.4s ease-in-out infinite; }
+      .t1 { animation-delay: 0s; }
+      .t2 { animation-delay: 0.25s; }
+      .t3 { animation-delay: 0.5s; }
+      .t4 { animation-delay: 0.75s; }
+      .t5 { animation-delay: 1.0s; }
+      .t6 { animation-delay: 1.25s; }
+      .band { animation: chromaWave 2.1s ease-in-out infinite; }
+      .b1 { animation-delay: 0s; }
+      .b2 { animation-delay: 0.28s; }
+      .b3 { animation-delay: 0.56s; }
+      .b4 { animation-delay: 0.84s; }
+      .b5 { animation-delay: 1.12s; }
+      .b6 { animation-delay: 1.4s; }
+      .fin { animation: finRipple 2.4s ease-in-out infinite; }
+      .fin2 { animation-delay: 1.2s; }
+      .base-glow { animation: basePulse 2.2s ease-in-out infinite; }
+      .eyes { animation: eyePulse 2.0s ease-in-out infinite; }
+    </style>
+
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#05080f"/>
+    </radialGradient>
+
+    <radialGradient id="basePadGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffbb55" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#ff4800" stop-opacity="0.95"/>
+      <stop offset="75%" stop-color="#aa1100" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#aa1100" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="plasmaCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8ffff"/>
+      <stop offset="45%" stop-color="#19e3ff"/>
+      <stop offset="100%" stop-color="#0077b6"/>
+    </linearGradient>
+
+    <linearGradient id="mantleGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#8cf5ff"/>
+      <stop offset="35%" stop-color="#13c8eb"/>
+      <stop offset="75%" stop-color="#006ea8"/>
+      <stop offset="100%" stop-color="#00385c"/>
+    </linearGradient>
+
+    <linearGradient id="finGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1fe4ff" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#0095cc" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ff661a" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <radialGradient id="tipOrange" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff0a8"/>
+      <stop offset="40%" stop-color="#ff661a"/>
+      <stop offset="100%" stop-color="#ff2200" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="mantleClip">
+      <path d="M 300 68
+               C 365 92, 394 166, 384 244
+               C 376 302, 354 346, 300 364
+               C 246 346, 224 302, 216 244
+               C 206 166, 235 92, 300 68 Z"/>
+    </clipPath>
+
+    <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Dark rounded container -->
+  <rect x="20" y="20" width="560" height="560" rx="128" fill="url(#bgGrad)" stroke="#16324a" stroke-width="4"/>
+
+  <!-- Glowing orange-red plasma base -->
+  <g class="base-glow">
+    <ellipse cx="300" cy="498" rx="145" ry="50" fill="url(#basePadGlow)" filter="url(#softGlow)"/>
+    <ellipse cx="300" cy="498" rx="76" ry="22" fill="#ff5511" opacity="0.85"/>
+    <ellipse cx="300" cy="496" rx="44" ry="11" fill="#ffcc66" opacity="0.9"/>
+  </g>
+
+  <!-- Undulating cuttlefish side fin skirts -->
+  <g filter="url(#cyanGlow)">
+    <path class="fin"
+          d="M 226 150 C 182 146, 152 178, 174 206 C 148 228, 156 266, 186 276 C 168 304, 192 332, 232 322 Z"
+          fill="url(#finGrad)" stroke="#38ecff" stroke-width="4"/>
+    <path class="fin fin2"
+          d="M 374 150 C 418 146, 448 178, 426 206 C 452 228, 444 266, 414 276 C 432 304, 408 332, 368 322 Z"
+          fill="url(#finGrad)" stroke="#38ecff" stroke-width="4"/>
+  </g>
+
+  <!-- Cuttlefish tentacles & plasma arms -->
+  <g fill="none" stroke-linecap="round" filter="url(#cyanGlow)">
+    <!-- Upper-left plasma arm -->
+    <path d="M 244 295 C 185 268, 134 228, 96 178" stroke="url(#plasmaCyan)" stroke-width="17"/>
+    <path class="core c1" d="M 244 295 C 185 268, 134 228, 96 178" stroke="#d8ffff" stroke-width="5"/>
+
+    <!-- Upper-right plasma arm -->
+    <path d="M 356 295 C 415 268, 466 228, 504 178" stroke="url(#plasmaCyan)" stroke-width="17"/>
+    <path class="core c2" d="M 356 295 C 415 268, 466 228, 504 178" stroke="#d8ffff" stroke-width="5"/>
+
+    <!-- Mid-left tentacle -->
+    <path d="M 252 330 C 190 342, 134 358, 88 336" stroke="url(#plasmaCyan)" stroke-width="18"/>
+    <path class="core c3" d="M 252 330 C 190 342, 134 358, 88 336" stroke="#d8ffff" stroke-width="5"/>
+
+    <!-- Mid-right tentacle -->
+    <path d="M 348 330 C 410 342, 466 358, 512 336" stroke="url(#plasmaCyan)" stroke-width="18"/>
+    <path class="core c4" d="M 348 330 C 410 342, 466 358, 512 336" stroke="#d8ffff" stroke-width="5"/>
+
+    <!-- Lower-left sweeping tentacle -->
+    <path d="M 272 356 C 234 404, 212 458, 150 462" stroke="url(#plasmaCyan)" stroke-width="19"/>
+    <path class="core c5" d="M 272 356 C 234 404, 212 458, 150 462" stroke="#d8ffff" stroke-width="5.5"/>
+
+    <!-- Lower-right sweeping tentacle -->
+    <path d="M 328 356 C 366 404, 388 458, 450 462" stroke="url(#plasmaCyan)" stroke-width="19"/>
+    <path class="core c6" d="M 328 356 C 366 404, 388 458, 450 462" stroke="#d8ffff" stroke-width="5.5"/>
+
+    <!-- Inner feeding arms into base -->
+    <path d="M 288 362 C 280 412, 286 448, 280 482" stroke="url(#plasmaCyan)" stroke-width="15"/>
+    <path class="core c2" d="M 288 362 C 280 412, 286 448, 280 482" stroke="#d8ffff" stroke-width="4.5"/>
+
+    <path d="M 312 362 C 320 412, 314 448, 320 482" stroke="url(#plasmaCyan)" stroke-width="15"/>
+    <path class="core c4" d="M 312 362 C 320 412, 314 448, 320 482" stroke="#d8ffff" stroke-width="4.5"/>
+  </g>
+
+  <!-- Cuttlefish mantle body -->
+  <g filter="url(#cyanGlow)">
+    <path d="M 300 68
+             C 365 92, 394 166, 384 244
+             C 376 302, 354 346, 300 364
+             C 246 346, 224 302, 216 244
+             C 206 166, 235 92, 300 68 Z"
+          fill="url(#mantleGrad)"/>
+  </g>
+
+  <!-- Bioluminescent cuttlefish chromatophore wave patterns clipped to mantle -->
+  <g clip-path="url(#mantleClip)" fill="none" stroke-linecap="round">
+    <path class="band b1" d="M 235 112 Q 300 138 365 112" stroke="#d8ffff"/>
+    <path class="band b2" d="M 218 152 Q 300 184 382 152" stroke="#72f4ff"/>
+    <path class="band b3" d="M 210 194 Q 300 228 390 194" stroke="#ff9d42"/>
+    <path class="band b4" d="M 212 236 Q 300 270 388 236" stroke="#d8ffff"/>
+    <path class="band b5" d="M 222 276 Q 300 308 378 276" stroke="#72f4ff"/>
+    <path class="band b6" d="M 240 314 Q 300 340 360 314" stroke="#ff7a29"/>
+
+    <!-- Subtle dorsal ocelli / spots -->
+    <circle class="core c2" cx="268" cy="172" r="5" fill="#fff0a8"/>
+    <circle class="core c5" cx="332" cy="172" r="5" fill="#fff0a8"/>
+    <circle class="core c3" cx="256" cy="256" r="5.5" fill="#d8ffff"/>
+    <circle class="core c6" cx="344" cy="256" r="5.5" fill="#d8ffff"/>
+
+    <!-- Specular glass highlight -->
+    <path d="M 264 96 C 242 146, 238 214, 248 276"
+          stroke="#e8ffff" stroke-width="8" opacity="0.45"/>
+  </g>
+
+  <!-- Cuttlefish eyes with signature W-shaped pupils -->
+  <g class="eyes" filter="url(#softGlow)">
+    <ellipse cx="256" cy="306" rx="16" ry="14" fill="#ff6a1a"/>
+    <ellipse cx="256" cy="306" rx="11" ry="9.5" fill="#ffd970"/>
+    <path d="M 248 303 Q 252 311 256 304 Q 260 311 264 303"
+          fill="none" stroke="#160a08" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <ellipse cx="344" cy="306" rx="16" ry="14" fill="#ff6a1a"/>
+    <ellipse cx="344" cy="306" rx="11" ry="9.5" fill="#ffd970"/>
+    <path d="M 336 303 Q 340 311 344 304 Q 348 311 352 303"
+          fill="none" stroke="#160a08" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Strobing orange-red plasma tips on tentacles and crown -->
+  <g>
+    <circle class="tip t1" cx="300" cy="68" r="20" fill="url(#tipOrange)"/>
+    <circle class="tip t2" cx="96" cy="178" r="21" fill="url(#tipOrange)"/>
+    <circle class="tip t3" cx="504" cy="178" r="21" fill="url(#tipOrange)"/>
+    <circle class="tip t4" cx="88" cy="336" r="21" fill="url(#tipOrange)"/>
+    <circle class="tip t5" cx="512" cy="336" r="21" fill="url(#tipOrange)"/>
+    <circle class="tip t6" cx="150" cy="462" r="23" fill="url(#tipOrange)"/>
+    <circle class="tip t2" cx="450" cy="462" r="23" fill="url(#tipOrange)"/>
+  </g>
+</svg>
